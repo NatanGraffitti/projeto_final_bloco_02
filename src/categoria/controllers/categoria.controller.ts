@@ -1,5 +1,5 @@
 import {
-    Body,
+  Body,
   Controller,
   Delete,
   Get,
@@ -12,8 +12,11 @@ import {
 } from '@nestjs/common';
 import { Categoria } from '../entities/categoria.entity';
 import { CategoriaService } from '../services/categoria.service';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
 @Controller('/categoria')
+@ApiTags('Categoria')
+@ApiBearerAuth()
 export class CategoriaController {
   postagemService: any;
   constructor(private readonly categoriaService: CategoriaService) {}
@@ -38,7 +41,7 @@ export class CategoriaController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  create(@Body() categoria: Categoria): Promise<Categoria> {
+  create(@Body() categoria: any): Promise<Categoria> {
     return this.categoriaService.create(categoria);
   }
 
